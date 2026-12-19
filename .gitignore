@@ -8,3 +8,26 @@ wheels/
 
 # Virtual environments
 .venv
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Test and lint caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Local data and vector database
+data/raw/
+storage/
+.qdrant/
+
+# OS and editor files
+.DS_Store
+.vscode/
