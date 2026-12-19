@@ -31,3 +31,6 @@ storage/
 # OS and editor files
 .DS_Store
 .vscode/
+# Runtime price data and generated reports
+data/prices/
+data/reports/

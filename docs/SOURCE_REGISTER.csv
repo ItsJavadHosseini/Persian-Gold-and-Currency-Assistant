@@ -1,0 +1,3 @@
+source_id,name,owner,base_url,approved_urls,content_type,purpose,access_method,permission_evidence,last_checked,status
+tgju,TGJU,Tehran Gold and Jewellery Union,https://www.tgju.org/,https://www.tgju.org/profile/geram18;https://www.tgju.org/profile/price_dollar_rl,HTML,Gold and currency price retrieval,HTTP GET - HTML,Instructor permission verbally confirmed by user,2026-12-19,approved
+estjt,Estjt,Estjt,https://www.estjt.ir/,https://www.estjt.ir/price/;https://www.estjt.ir/category/notices-and-circulars/,HTML + scanned documents,Price retrieval and notice OCR,HTTP GET - HTML and approved document download,Instructor permission verbally confirmed by user,2026-12-19,approved
