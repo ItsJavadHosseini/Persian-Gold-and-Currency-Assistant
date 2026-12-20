@@ -302,3 +302,62 @@ def test_get_history_respects_limit(service, now):
     assert len(result) == 2
     assert result[0].quote == quotes[1]
     assert result[1].quote == quotes[2]
+def test_get_all_latest_returns_latest_quotes_for_all_instruments(
+    service,
+    now,
+):
+    quotes = [
+        make_quote(
+            "tgju",
+            "gold_18k",
+            "252000000",
+            "IRR",
+            now,
+            now - timedelta(minutes=1),
+        ),
+        make_quote(
+            "estjt",
+            "gold_18k",
+            "25000000",
+            "IRT",
+            now + timedelta(minutes=1),
+            None,
+        ),
+        make_quote(
+            "tgju",
+            "usd",
+            "2875000",
+            "IRR",
+            now,
+            now - timedelta(minutes=1),
+        ),
+    ]
+
+    service.repository.store.write_many(quotes)
+
+    result = service.get_all_latest(now=now)
+
+    assert len(result) == 2
+
+    instruments = {
+        item.instrument: item
+        for item in result
+    }
+
+    assert set(instruments) == {"gold_18k", "usd"}
+
+    assert len(instruments["gold_18k"].quotes) == 2
+    assert len(instruments["usd"].quotes) == 1
+
+    gold_sources = {
+        item.quote.source_id
+        for item in instruments["gold_18k"].quotes
+    }
+
+    assert gold_sources == {"tgju", "estjt"}
+
+    assert all(
+        item.normalized_price.unit == "IRR"
+        for market_data in result
+        for item in market_data.quotes
+    )

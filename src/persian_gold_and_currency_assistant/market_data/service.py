@@ -31,6 +31,29 @@ class MarketDataService:
             freshness_evaluator or FreshnessEvaluator()
         )
 
+    def get_all_latest(
+        self,
+        now: datetime | None = None,
+    ) -> tuple[LatestMarketData, ...]:
+        """Return the latest available quotes for all instruments."""
+
+        instruments = self.repository.get_instruments()
+
+        results = []
+
+        for instrument in instruments:
+            market_data = self.get_latest(
+                instrument=instrument,
+                now=now,
+            )
+
+            if market_data is not None:
+                results.append(market_data)
+
+        return tuple(results)
+
+
+
     def get_latest(
         self,
         instrument: str,

@@ -298,3 +298,35 @@ def test_repository_rejects_empty_store_collection():
         match="At least one price store is required",
     ):
         MarketDataRepository([])
+
+def test_get_instruments_returns_unique_sorted_instruments(tmp_path):
+    from datetime import datetime, timezone
+    from decimal import Decimal
+
+    store = PriceJSONLStore(tmp_path / "prices.jsonl")
+    now = datetime.now(timezone.utc)
+
+    store.write_many([
+        make_quote(
+            instrument="usd",
+            source_id="tgju",
+            value=Decimal("100"),
+            retrieved_at=now,
+        ),
+        make_quote(
+            instrument="gold_18k",
+            source_id="tgju",
+            value=Decimal("200"),
+            retrieved_at=now,
+        ),
+        make_quote(
+            instrument="usd",
+            source_id="estjt",
+            value=Decimal("110"),
+            retrieved_at=now,
+        ),
+    ])
+
+    repository = MarketDataRepository(store)
+
+    assert repository.get_instruments() == ("gold_18k", "usd")

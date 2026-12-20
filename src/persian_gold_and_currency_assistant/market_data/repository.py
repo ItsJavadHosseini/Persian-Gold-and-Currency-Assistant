@@ -81,6 +81,16 @@ class MarketDataRepository:
             quotes = quotes[-limit:]
 
         return tuple(quotes)
+    def get_instruments(self) -> tuple[str, ...]:
+        """Return all unique instruments available across stores."""
+
+        instruments = {
+            quote.instrument
+            for store in self.stores
+            for quote in store.iter_quotes()
+        }
+
+        return tuple(sorted(instruments))
 
     def _filter_quotes(
         self,
