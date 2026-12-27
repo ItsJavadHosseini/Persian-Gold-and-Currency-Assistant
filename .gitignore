@@ -7,7 +7,8 @@ wheels/
 *.egg-info
 
 # Virtual environments
-.venv
+.venv/
+
 # Environment variables and secrets
 .env
 .env.*
@@ -23,14 +24,14 @@ htmlcov/
 # Logs
 *.log
 
-# Local data and vector database
-data/raw/
+# Local data and generated artifacts
+data/*
+!data/routing_eval.json
+data/prices/
+data/reports/
 storage/
 .qdrant/
 
 # OS and editor files
 .DS_Store
 .vscode/
-# Runtime price data and generated reports
-data/prices/
-data/reports/

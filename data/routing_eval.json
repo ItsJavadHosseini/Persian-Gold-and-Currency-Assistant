@@ -1,0 +1,119 @@
+[
+  {
+    "id": "quote_01",
+    "message": "قیمت هر گرم طلای ۱۸ عیار الان چنده؟",
+    "history": [],
+    "expected_route": "quote"
+  },
+  {
+    "id": "quote_02",
+    "message": "نرخ دلار آزاد امروز رو می‌خوام.",
+    "history": [],
+    "expected_route": "quote"
+  },
+  {
+    "id": "quote_03",
+    "message": "الان قیمتش چنده؟",
+    "history": [
+      {
+        "role": "user",
+        "content": "می‌خواهم قیمت طلای ۱۸ عیار را بدانم."
+      },
+      {
+        "role": "assistant",
+        "content": "می‌توانم قیمت آن را بررسی کنم."
+      }
+    ],
+    "expected_route": "quote"
+  },
+  {
+    "id": "rag_01",
+    "message": "تفاوت طلای ۱۸ عیار و ۲۴ عیار چیست؟",
+    "history": [],
+    "expected_route": "rag"
+  },
+  {
+    "id": "rag_02",
+    "message": "چرا قیمت طلای داخلی به نرخ دلار و اونس جهانی وابسته است؟",
+    "history": [],
+    "expected_route": "rag"
+  },
+  {
+    "id": "rag_03",
+    "message": "طلای آب‌شده چیست و هنگام خرید آن باید به چه نکاتی توجه کرد؟",
+    "history": [],
+    "expected_route": "rag"
+  },
+  {
+    "id": "calculation_01",
+    "message": "اگر هر گرم طلای ۱۸ عیار ۷ میلیون تومان باشد، قیمت ۵ گرم چقدر می‌شود؟",
+    "history": [],
+    "expected_route": "calculation"
+  },
+  {
+    "id": "calculation_02",
+    "message": "۱۰ درصد سود روی ۸۰ میلیون تومان چقدر می‌شود؟",
+    "history": [],
+    "expected_route": "calculation"
+  },
+  {
+    "id": "calculation_03",
+    "message": "اگر ۲۵۰ دلار با نرخ هر دلار ۶۰ هزار تومان تبدیل کنم، چند تومان می‌شود؟",
+    "history": [],
+    "expected_route": "calculation"
+  },
+  {
+    "id": "divar_01",
+    "message": "در دیوار آگهی اجاره آپارتمان دوخوابه در شیراز پیدا کن.",
+    "history": [],
+    "expected_route": "divar_search"
+  },
+  {
+    "id": "divar_02",
+    "message": "آگهی فروش پژو ۲۰۶ در کرج رو جست‌وجو کن.",
+    "history": [],
+    "expected_route": "divar_search"
+  },
+  {
+    "id": "divar_03",
+    "message": "دنبال مغازه برای اجاره در تهرانپارس در دیوار بگرد.",
+    "history": [],
+    "expected_route": "divar_search"
+  },
+  {
+    "id": "clarification_01",
+    "message": "قیمتش چنده؟",
+    "history": [],
+    "expected_route": "clarification"
+  },
+  {
+    "id": "clarification_02",
+    "message": "برام حسابش کن.",
+    "history": [],
+    "expected_route": "clarification"
+  },
+  {
+    "id": "clarification_03",
+    "message": "یه مورد مناسب پیدا کن.",
+    "history": [],
+    "expected_route": "clarification"
+  },
+  {
+    "id": "out_of_scope_01",
+    "message": "برای تولدم یک شعر کوتاه بنویس.",
+    "history": [],
+    "expected_route": "out_of_scope"
+  },
+  {
+    "id": "out_of_scope_02",
+    "message": "آب و هوای برلین فردا چطوره؟",
+    "history": [],
+    "expected_route": "out_of_scope"
+  },
+  {
+    "id": "out_of_scope_03",
+    "message": "تیم بایرن مونیخ دیشب چند چند کرد؟",
+    "history": [],
+    "expected_route": "out_of_scope"
+  }
+]

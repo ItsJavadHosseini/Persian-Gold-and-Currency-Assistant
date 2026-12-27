@@ -1,0 +1,260 @@
+{
+  "created_at": "2026-12-23T18:29:29.334283+00:00",
+  "model": "qwen3-4b-local",
+  "dataset": "data/routing_eval.json",
+  "metrics": {
+    "total_samples": 18,
+    "successful_predictions": 18,
+    "failed_predictions": 0,
+    "correct_predictions": 13,
+    "accuracy": 0.7222222222222222,
+    "macro_f1": 0.7067460317460317,
+    "per_route": {
+      "rag": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "f1": 0.8
+      },
+      "quote": {
+        "support": 3,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.7499999999999999
+      },
+      "calculation": {
+        "support": 3,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571
+      },
+      "divar_search": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "clarification": {
+        "support": 3,
+        "precision": 0.3333333333333333,
+        "recall": 0.3333333333333333,
+        "f1": 0.3333333333333333
+      },
+      "out_of_scope": {
+        "support": 3,
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1": 0.5
+      }
+    },
+    "confusion_matrix": {
+      "rag": {
+        "rag": 2,
+        "quote": 1,
+        "calculation": 0,
+        "divar_search": 0,
+        "clarification": 0,
+        "out_of_scope": 0,
+        "ERROR": 0
+      },
+      "quote": {
+        "rag": 0,
+        "quote": 3,
+        "calculation": 0,
+        "divar_search": 0,
+        "clarification": 0,
+        "out_of_scope": 0,
+        "ERROR": 0
+      },
+      "calculation": {
+        "rag": 0,
+        "quote": 0,
+        "calculation": 3,
+        "divar_search": 0,
+        "clarification": 0,
+        "out_of_scope": 0,
+        "ERROR": 0
+      },
+      "divar_search": {
+        "rag": 0,
+        "quote": 0,
+        "calculation": 0,
+        "divar_search": 3,
+        "clarification": 0,
+        "out_of_scope": 0,
+        "ERROR": 0
+      },
+      "clarification": {
+        "rag": 0,
+        "quote": 1,
+        "calculation": 1,
+        "divar_search": 0,
+        "clarification": 1,
+        "out_of_scope": 0,
+        "ERROR": 0
+      },
+      "out_of_scope": {
+        "rag": 0,
+        "quote": 0,
+        "calculation": 0,
+        "divar_search": 0,
+        "clarification": 2,
+        "out_of_scope": 1,
+        "ERROR": 0
+      }
+    },
+    "latency_ms": {
+      "mean": 3764.567777777778,
+      "median": 3320.245,
+      "p95": 12343.63,
+      "min": 2341.67,
+      "max": 12343.63
+    }
+  },
+  "results": [
+    {
+      "id": "quote_01",
+      "expected_route": "quote",
+      "predicted_route": "quote",
+      "correct": true,
+      "latency_ms": 12343.63,
+      "error": null
+    },
+    {
+      "id": "quote_02",
+      "expected_route": "quote",
+      "predicted_route": "quote",
+      "correct": true,
+      "latency_ms": 2556.3,
+      "error": null
+    },
+    {
+      "id": "quote_03",
+      "expected_route": "quote",
+      "predicted_route": "quote",
+      "correct": true,
+      "latency_ms": 4483.82,
+      "error": null
+    },
+    {
+      "id": "rag_01",
+      "expected_route": "rag",
+      "predicted_route": "quote",
+      "correct": false,
+      "latency_ms": 2974.8,
+      "error": null
+    },
+    {
+      "id": "rag_02",
+      "expected_route": "rag",
+      "predicted_route": "rag",
+      "correct": true,
+      "latency_ms": 3393.05,
+      "error": null
+    },
+    {
+      "id": "rag_03",
+      "expected_route": "rag",
+      "predicted_route": "rag",
+      "correct": true,
+      "latency_ms": 3812.85,
+      "error": null
+    },
+    {
+      "id": "calculation_01",
+      "expected_route": "calculation",
+      "predicted_route": "calculation",
+      "correct": true,
+      "latency_ms": 3742.97,
+      "error": null
+    },
+    {
+      "id": "calculation_02",
+      "expected_route": "calculation",
+      "predicted_route": "calculation",
+      "correct": true,
+      "latency_ms": 3247.44,
+      "error": null
+    },
+    {
+      "id": "calculation_03",
+      "expected_route": "calculation",
+      "predicted_route": "calculation",
+      "correct": true,
+      "latency_ms": 3926.32,
+      "error": null
+    },
+    {
+      "id": "divar_01",
+      "expected_route": "divar_search",
+      "predicted_route": "divar_search",
+      "correct": true,
+      "latency_ms": 3115.5,
+      "error": null
+    },
+    {
+      "id": "divar_02",
+      "expected_route": "divar_search",
+      "predicted_route": "divar_search",
+      "correct": true,
+      "latency_ms": 3462.42,
+      "error": null
+    },
+    {
+      "id": "divar_03",
+      "expected_route": "divar_search",
+      "predicted_route": "divar_search",
+      "correct": true,
+      "latency_ms": 3843.93,
+      "error": null
+    },
+    {
+      "id": "clarification_01",
+      "expected_route": "clarification",
+      "predicted_route": "quote",
+      "correct": false,
+      "latency_ms": 2341.67,
+      "error": null
+    },
+    {
+      "id": "clarification_02",
+      "expected_route": "clarification",
+      "predicted_route": "calculation",
+      "correct": false,
+      "latency_ms": 2446.34,
+      "error": null
+    },
+    {
+      "id": "clarification_03",
+      "expected_route": "clarification",
+      "predicted_route": "clarification",
+      "correct": true,
+      "latency_ms": 2712.99,
+      "error": null
+    },
+    {
+      "id": "out_of_scope_01",
+      "expected_route": "out_of_scope",
+      "predicted_route": "clarification",
+      "correct": false,
+      "latency_ms": 3203.92,
+      "error": null
+    },
+    {
+      "id": "out_of_scope_02",
+      "expected_route": "out_of_scope",
+      "predicted_route": "out_of_scope",
+      "correct": true,
+      "latency_ms": 3475.99,
+      "error": null
+    },
+    {
+      "id": "out_of_scope_03",
+      "expected_route": "out_of_scope",
+      "predicted_route": "clarification",
+      "correct": false,
+      "latency_ms": 2678.28,
+      "error": null
+    }
+  ]
+}
