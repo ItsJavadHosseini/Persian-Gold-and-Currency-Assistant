@@ -5,6 +5,12 @@ from persian_gold_and_currency_assistant.orchestration.contracts import (
 from persian_gold_and_currency_assistant.orchestration.handlers.calculation import (
     CalculationHandler,
 )
+from persian_gold_and_currency_assistant.orchestration.handlers.divar_search import (
+    DivarSearchHandler,
+)
+from persian_gold_and_currency_assistant.orchestration.handlers.email_draft import (
+    EmailDraftHandler,
+)
 from persian_gold_and_currency_assistant.orchestration.handlers.quote import (
     QuoteHandler,
 )
@@ -28,11 +34,15 @@ class Orchestrator:
         quote_handler: QuoteHandler,
         calculation_handler: CalculationHandler,
         rag_handler: RAGHandler | None = None,
+        divar_search_handler: DivarSearchHandler | None = None,
+        email_draft_handler: EmailDraftHandler | None = None,
     ) -> None:
         self.router = router
         self.quote_handler = quote_handler
         self.calculation_handler = calculation_handler
         self.rag_handler = rag_handler
+        self.divar_search_handler = divar_search_handler
+        self.email_draft_handler = email_draft_handler
 
     async def handle(
         self,
@@ -99,6 +109,40 @@ class Orchestrator:
                 data=handler_result.get("data", {}),
             )
 
+        if route == Route.DIVAR_SEARCH:
+            if self.divar_search_handler is None:
+                return HandlerResult(
+                    message="قابلیت جست‌وجوی دیوار هنوز پیکربندی نشده است.",
+                    data={
+                        "status": "not_configured",
+                        "route": route.value,
+                    },
+                )
+
+            handler_result = await self.divar_search_handler.handle(message)
+
+            return HandlerResult(
+                message=handler_result["message"],
+                data=handler_result.get("data", {}),
+            )
+
+        if route == Route.EMAIL_DRAFT:
+            if self.email_draft_handler is None:
+                return HandlerResult(
+                    message="قابلیت آماده‌سازی ایمیل هنوز پیکربندی نشده است.",
+                    data={
+                        "status": "not_configured",
+                        "route": route.value,
+                    },
+                )
+
+            handler_result = await self.email_draft_handler.handle(message)
+
+            return HandlerResult(
+                message=handler_result["message"],
+                data=handler_result.get("data", {}),
+            )
+
         if route == Route.CLARIFICATION:
             return HandlerResult(
                 message=(
@@ -106,15 +150,6 @@ class Orchestrator:
                     "با جزئیات بیشتری بیان کنید."
                 ),
                 data={"status": "clarification_required"},
-            )
-
-        if route == Route.DIVAR_SEARCH:
-            return HandlerResult(
-                message="جست‌وجوی آگهی‌ها هنوز فعال نشده است.",
-                data={
-                    "status": "not_implemented",
-                    "route": route.value,
-                },
             )
 
         if route == Route.OUT_OF_SCOPE:

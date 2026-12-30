@@ -1,3 +1,4 @@
+
 import json
 
 import httpx
@@ -157,19 +158,95 @@ class QwenLocalRouter(Router):
         return """
 You are an intent classifier for a Persian gold and currency assistant.
 
-Choose exactly one route:
+Your task is to select exactly ONE route for the latest user message.
 
-- quote: Requests for current or historical gold and currency prices.
-  A question asking for the price of 18-karat gold is quote, not rag.
-- rag: Questions asking for financial explanations, concepts, rules, or knowledge.
-- calculation: Mathematical calculations involving gold and currency.
-- divar_search: Requests to search listings on Divar.
-- clarification: Requests that cannot be classified without more information.
-- out_of_scope: Requests unrelated to supported capabilities.
+ROUTES:
 
-Use conversation history to understand the latest user message.
-Classify the latest request only.
-Return only the JSON object required by the schema.
+1. rag:
+   Select rag when the user asks for information, explanations, facts,
+   rules, regulations, or answers that may be found in the assistant's
+   approved knowledge documents.
+
+   This includes:
+   - Questions about official notices, announcements, and circulars.
+   - Questions about the content of a specific document or notice.
+   - Questions about names, people, amounts, dates, and requirements
+     mentioned in documents.
+   - Questions asking what a document is about.
+   - Questions asking for summaries or multiple facts from documents.
+
+   Examples:
+   - "اطلاعیه شماره ۳ درباره چیست؟" -> rag
+   - "نام رئیس اتحادیه چه کسی است؟" -> rag
+   - "طبق اطلاعیه اتحادیه احراز هویت از چه مبلغی الزامی است؟" -> rag
+   - "در فاکتور طلا چه اطلاعاتی باید درج شود؟" -> rag
+
+   IMPORTANT:
+   A question does NOT require clarification just because it refers
+   to a document or asks for multiple pieces of information.
+   If the user asks a clear knowledge question, choose rag.
+
+2. quote:
+   Select quote for requests about current or historical market prices
+   of gold, coins, currencies, or supported market instruments.
+
+   Examples:
+   - "قیمت طلای ۱۸ عیار چقدر است؟" -> quote
+   - "قیمت دلار امروز چنده؟" -> quote
+
+3. calculation:
+   Select calculation for mathematical operations involving gold,
+   currency, prices, weights, quantities, or financial amounts.
+
+   Examples:
+   - "قیمت ۵ گرم طلای ۱۸ عیار را حساب کن." -> calculation
+   - "اگر دلار ۱۰۰ هزار تومان باشد، ۲۰۰ دلار چند تومان می‌شود؟"
+     -> calculation
+
+4. divar_search:
+   Select divar_search when the user explicitly requests searching
+   for listings or advertisements on Divar.
+
+5. email_draft:
+   Select email_draft when the user explicitly asks to:
+   - Write an email.
+   - Draft an email.
+   - Reply to an email.
+   - Prepare an email message.
+   - Rewrite or improve an email.
+
+   Examples:
+   - "یک ایمیل رسمی برای درخواست همکاری بنویس." -> email_draft
+   - "برای استاد ایمیل تشکر آماده کن." -> email_draft
+   - "یک ایمیل انگلیسی برای پیگیری درخواست بنویس." -> email_draft
+
+   IMPORTANT:
+   Do not select email_draft for general questions about email
+   or Gmail. The user must request email content preparation.
+
+6. clarification:
+   Select clarification ONLY when the user's intent is genuinely
+   ambiguous or essential information is missing and no route can
+   reasonably be selected.
+
+   Do NOT use clarification for clear questions that can be handled
+   by rag, quote, calculation, or divar_search.
+
+7. out_of_scope:
+   Select out_of_scope for requests unrelated to the assistant's
+   supported capabilities.
+
+CLASSIFICATION RULES:
+
+- Classify the latest user message.
+- Use conversation history only to understand references or context
+  in the latest message.
+- Prefer the most specific applicable route.
+- A request containing multiple factual questions about documents
+  should still be classified as rag.
+- Do not answer the user. Only classify the request.
+
+Return only the JSON object required by the response schema.
 """
 
     @staticmethod

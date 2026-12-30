@@ -10,6 +10,7 @@ class Route(str, Enum):
     QUOTE = "quote"
     CALCULATION = "calculation"
     DIVAR_SEARCH = "divar_search"
+    EMAIL_DRAFT = "email_draft"
     CLARIFICATION = "clarification"
     OUT_OF_SCOPE = "out_of_scope"
 
